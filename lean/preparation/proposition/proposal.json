@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the sequence A301310 admit a finite expression for every coefficient?",
+      "id": "uniform-finite-expression",
+      "lean_fragment": "  ∀ n : ℕ, HasSum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2}{n}.$$",
+      "id": "weighted-coefficient-series",
+      "lean_fragment": "    (fun k : ℕ => (2 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (3 : ℝ) ^ (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom ji\\binom{i^2}{n}.$$",
+      "id": "finite-forward-difference",
+      "lean_fragment": "    (-1 : ℤ) ^ (j - i) * (j.choose i : ℤ) * (Nat.choose (i ^ 2) n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n=0$ is included, so $a(0)=1$. The assertion includes convergence to the displayed finite sum.",
+      "id": "zero-index-and-convergence",
+      "lean_fragment": "    (HannaA301310Finite.coefficient n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de62032f595a874c8837776101014a89c77004eb",
+  "reading": {
+    "en": {
+      "contribution": "The finite Newton sum computes each coefficient with integer arithmetic through difference order 2n. It also gives the exact real sum of the defining series and includes the constant term.",
+      "credit": "Paul D. Hanna posed the question in OEIS revision 2 on 18 March 2018. Vaclav Kotesovec added the Stirling/Lerch formula in revision 20 on 21 March. The fixed TrureTuring module provides the polynomial and geometric-summation route adapted by the Lean solution.",
+      "motivation": "The original entry gives a convergent geometric average of square-binomial coefficients and asks how to evaluate every term by a finite expression.",
+      "statement": "Does the sequence A301310 admit a finite expression for every coefficient? More precisely, is the following explicit finite expression valid for every integer $n\\ge 0$?\n\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom ji\\binom{i^2}{n}.$$",
+      "title": "Hanna’s finite-expression question for OEIS A301310"
+    },
+    "zh": {
+      "contribution": "牛顿差分和只用至多 2n 阶的差分和整数运算，给出定义级数在实数中的准确和，也涵盖常数项。",
+      "credit": "Paul D. Hanna 于 2018 年 3 月 18 日在 OEIS 第 2 版提出问题。Vaclav Kotesovec 于 3 月 21 日在第 20 版补充 Stirling 与 Lerch 公式。Lean 解答采用固定 TrureTuring 模块中的多项式和几何求和方法。",
+      "motivation": "原条目用平方下标二项式系数的几何加权级数定义数列，并询问如何用有限表达式计算每一项。",
+      "statement": "A301310 的每个系数是否都有有限表达式？具体而言，下列有限表达式是否对每个整数 $n\\ge 0$ 成立？\n\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom ji\\binom{i^2}{n}.$$",
+      "title": "Hanna 的 OEIS A301310 有限表达式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205651-7BA5-HannaA301310FiniteExpression",
+  "review_scope": {
+    "boundary_cases": "n = 0 yields the geometric series with limit 1. Finset ranges include both endpoints and ensure j − i is nonnegative.",
+    "correspondence": {
+      "conclusion": "For every n, the source series has the displayed explicit finite sum as its real limit.",
+      "correspondence": "Both language versions, the frozen Git manuscript and the canonical Target.lean use the same bounds, weights, binomial arguments and zero boundary. The explicit identity provides a constructive affirmative answer to the quoted question.",
+      "definitions": "The real coefficient series uses the square-binomial values and weights 2^k / 3^(k+1). The integer finite formula sums the explicit jth differences at zero with weight 2^j.",
+      "hypotheses": "Every coefficient index is a natural number, the series starts at k = 0, and the ordinary natural binomial coefficient convention applies.",
+      "reviewer": "site-review-rQYFS1vqpNPXlhD9_QugYjhtMczVX4wgNcfsoV_WnW4",
+      "scope": "The review covers A301310 COMMENTS line 1. The positive-index divisibility question in line 2 and the rising-square-binomial questions in A301311 have their own targets.",
+      "source_statement": "Paul D. Hanna, OEIS A301310 revision 22, COMMENTS line 1, FORMULA line 3, and OFFSET 0,2. The question and the defining series were added in revision 2."
+    },
+    "dependencies": "The frozen target and complete proof compile under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and matching manifest revisions.",
+    "domains": "Natural coefficient and summation indices, finite sum in the integers, and convergence and equality in the reals.",
+    "nonvacuity": "There are no side conditions on n, and the finite sum gives 1 at n = 0 and 10 at n = 1.",
+    "preparer": "site-publication-de62032f595a874c8837776101014a89c77004eb",
+    "reviewer": "site-review-rQYFS1vqpNPXlhD9_QugYjhtMczVX4wgNcfsoV_WnW4",
+    "source_sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38",
+    "target_digest": "38adfae8c686155d1f3393ab6368ae1d3e4164b91e7fcce59298a385f8b5bc8c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A301310 revision 22, COMMENTS line 1, “Is there a finite expression for the terms of this sequence?” FORMULA line 3 and OFFSET 0,2 fix the coefficient series and the zero-based indexing. The original question was added in revision 2.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the question on 18 March 2018 (revision 2). Vaclav Kotesovec added the finite signed-Stirling/HurwitzLerchPhi sum in revision 20 on 21 March 2018, moving the factorial outside the sum in revision 21. At these nonpositive integer orders the Lerch values reduce to finite sums of factorials and Stirling numbers of the second kind, with the zeroth moment equal to 1 after division by 3. This supplies a finite expression. The displayed integer double sum is its alternative Newton-difference evaluation. TrureTuring’s private series_value and value, together with falling_eval and falling_degree at the fixed revision, establish precisely that geometric average with degree bound 2n and m=2, including n=0. The Lean solution adapts their proof using Mathlib and exposes the finite differences as explicit binomial sums.",
+    "revision": "de62032f595a874c8837776101014a89c77004eb",
+    "sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38"
+  },
+  "source_digest": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38",
+  "sources": {
+    "README.md": {
+      "sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Algebra.BigOperators.Field\n\nopen scoped BigOperators\n\n/-- The jth forward difference at zero of k ↦ choose (k²) n, as a finite sum. -/\ndef HannaA301310Finite.difference (n j : ℕ) : ℤ :=\n  ∑ i ∈ Finset.range (j + 1),\n    (-1 : ℤ) ^ (j - i) * (j.choose i : ℤ) * (Nat.choose (i ^ 2) n : ℤ)\n\n/-- An explicit finite expression for the nth coefficient, including n = 0. -/\ndef HannaA301310Finite.coefficient (n : ℕ) : ℤ :=\n  ∑ j ∈ Finset.range (2 * n + 1), (2 : ℤ) ^ j * HannaA301310Finite.difference n j\n\n/-- OEIS A301310, COMMENTS line 1 and FORMULA line 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, HasSum\n    (fun k : ℕ => (2 : ℝ) ^ k * (Nat.choose (k ^ 2) n : ℝ) / (3 : ℝ) ^ (k + 1))\n    (HannaA301310Finite.coefficient n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "38adfae8c686155d1f3393ab6368ae1d3e4164b91e7fcce59298a385f8b5bc8c"
+  },
+  "target_id": "proposition"
+}

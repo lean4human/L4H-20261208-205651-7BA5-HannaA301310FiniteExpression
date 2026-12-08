@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the sum on the right has only j = i = 0, and the defining series is geometric with sum 1.",
+      "clause": "uniform-finite-expression",
+      "conclusion": "The HasSum supplies convergence and identifies its value by one explicit finite formula at every index.",
+      "definitions": "The coefficient of x^n in the OEIS generating function is the weighted sum of the ordinary binomial coefficients choose(k²,n).",
+      "dependencies": "Lean uses natural numbers for the indices and Mathlib HasSum over the reals.",
+      "hypotheses": "There is no extra restriction on n. OFFSET 0,2 starts the sequence at zero.",
+      "nonvacuity": "The first two explicit values are 1 and 10, checked independently in Lean and present in the OEIS record.",
+      "quantifiers": "Every nonnegative coefficient index is included in a single universal assertion.",
+      "scope_and_credit": "Paul D. Hanna added the question on 18 March 2018 in A301310 revision 2. Revision 22 preserves it in COMMENTS line 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the summand is 1/3 at n = 0 and vanishes at every positive n.",
+      "clause": "weighted-coefficient-series",
+      "conclusion": "HasSum uses this exact real-valued summand, with the binomial value cast from the naturals.",
+      "definitions": "The factor is 2^k / 3^(k+1), and the upper argument of Nat.choose is k².",
+      "dependencies": "Nat.choose fixes the binomial conventions. HasSum states convergence without presupposing it.",
+      "hypotheses": "Binomial coefficients vanish for k² < n and equal 1 whenever n = 0.",
+      "nonvacuity": "For every n, sufficiently large k gives k² ≥ n and a positive summand.",
+      "quantifiers": "For each n, the summation runs over all natural k, starting at zero.",
+      "scope_and_credit": "Hanna supplied the coefficient series in revision 2. Revision 22 FORMULA line 3 preserves the same formula, with its factors reordered.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j = 0 and i = j terms use the standard zeroth power. The same expression covers n = 0.",
+      "clause": "finite-forward-difference",
+      "conclusion": "Finset.range (2 * n + 1) lists the outer indices and each difference is multiplied by 2^j. The integer result is cast to the reals for HasSum.",
+      "definitions": "Finset.range (j + 1) lists the inner indices. The signed coefficient is the jth forward difference at zero of the square-binomial polynomial.",
+      "dependencies": "Mathlib supplies the finite difference binomial expansion and geometrically weighted binomial summation used by the independently compiled proof.",
+      "hypotheses": "On the inner range i ≤ j, natural subtraction agrees with the nonnegative integer exponent j − i. The polynomial has degree at most 2n.",
+      "nonvacuity": "Direct exact integer evaluation reproduces all 18 terms printed in the fixed OEIS revision.",
+      "quantifiers": "The signed inner sum uses 0 ≤ i ≤ j, and the outer sum uses 0 ≤ j ≤ 2n.",
+      "scope_and_credit": "The explicit Newton expression gives an affirmative answer to Hanna’s question. Kotesovec’s earlier signed-Stirling/Lerch expression has a finite reduction to factorials and second-kind Stirling numbers, and TrureTuring’s fixed series_value and square-binomial lemmas supply the Newton route.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the right side is 1, matching the geometric series. The divisibility clause applies to positive indices in its own entry.",
+      "clause": "zero-index-and-convergence",
+      "conclusion": "The proof establishes both convergence and the proposed explicit value.",
+      "definitions": "The limit is the integer-valued coefficient embedded in the real numbers.",
+      "dependencies": "The frozen target and the delivered solution compile with the pinned Lean 4.35.0 and Mathlib environment.",
+      "hypotheses": "The coefficient series has geometric decay and its binomial factor has polynomial growth for each fixed n.",
+      "nonvacuity": "Lean checks the numerical value at n = 0, and the same universal theorem proves the corresponding HasSum.",
+      "quantifiers": "The HasSum result holds for every natural n, including zero.",
+      "scope_and_credit": "The OEIS offset and coefficient list supply the constant coefficient. The degree bound d = 2n permits d = 0 in the fixed TrureTuring proof route.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1ad44719db9554ee559a5993f806eca69981d1a92b8458d8f9391c32dcc04ee",
+  "repository": "lean4human/L4H-20261208-205651-7BA5-HannaA301310FiniteExpression",
+  "reviewer_operation": "site-review-rQYFS1vqpNPXlhD9_QugYjhtMczVX4wgNcfsoV_WnW4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS revision and history establish the original authorship, both questions, the coefficient definition and the initial index. The frozen bilingual publication and exact Git Target.lean preserve the entire domain of the finite-expression question. The displayed expression is the Newton evaluation, and the independently checked HasSum theorem establishes it for every term. In the later Mathematica code the signed first-kind Stirling numbers expand n! times choose(k²,n). Expanding each power k^(2j) in falling factorials gives a finite second-kind Stirling sum for the geometric moment, including the zeroth moment. The proof credits this earlier expression and the fixed TrureTuring private polynomial and averaging declarations.",
+  "source_digest": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38",
+  "target_id": "proposition"
+}
