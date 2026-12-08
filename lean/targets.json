@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205651-7BA5-HannaA301310FiniteExpression",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the sequence A301310 admit a finite expression for every coefficient? More precisely, is the following explicit finite expression valid for every integer $n\\ge 0$?\n\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom ji\\binom{i^2}{n}.$$",
+          "title": "Hanna’s finite-expression question for OEIS A301310",
+          "value": "The formula evaluates each coefficient using arithmetic, powers and binomial coefficients with indices bounded in terms of n. It also establishes convergence of the defining coefficient series, including its constant coefficient."
+        },
+        "zh": {
+          "statement": "A301310 的每个系数是否都有有限表达式？具体而言，下列有限表达式是否对每个整数 $n\\ge 0$ 成立？\n\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom ji\\binom{i^2}{n}.$$",
+          "title": "Hanna 的 OEIS A301310 有限表达式问题",
+          "value": "此式只使用算术、幂及二项式系数，各求和下标由 n 给出有限界，同时证明定义系数的级数收敛，覆盖常数项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A301310 revision 22, COMMENTS line 1, “Is there a finite expression for the terms of this sequence?” FORMULA line 3 and OFFSET 0,2 fix the coefficient series and the zero-based indexing. The original question was added in revision 2.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the question on 18 March 2018 (revision 2). Vaclav Kotesovec added the finite signed-Stirling/HurwitzLerchPhi sum in revision 20 on 21 March 2018, moving the factorial outside the sum in revision 21. At these nonpositive integer orders the Lerch values reduce to finite sums of factorials and Stirling numbers of the second kind, with the zeroth moment equal to 1 after division by 3. This supplies a finite expression. The displayed integer double sum is its alternative Newton-difference evaluation. TrureTuring’s private series_value and value, together with falling_eval and falling_degree at the fixed revision, establish precisely that geometric average with degree bound 2n and m=2, including n=0. The Lean solution adapts their proof using Mathlib and exposes the finite differences as explicit binomial sums.",
+        "revision": "de62032f595a874c8837776101014a89c77004eb",
+        "sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38"
+      },
+      "state": "preparing",
+      "target_digest": "38adfae8c686155d1f3393ab6368ae1d3e4164b91e7fcce59298a385f8b5bc8c"
+    }
+  }
 }
