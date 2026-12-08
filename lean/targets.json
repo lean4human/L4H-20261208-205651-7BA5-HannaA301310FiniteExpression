@@ -24,6 +24,30 @@
           "value": "此式只使用算术、幂及二项式系数，各求和下标由 n 给出有限界，同时证明定义系数的级数收敛，覆盖常数项。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 0 yields the geometric series with limit 1. Finset ranges include both endpoints and ensure j − i is nonnegative.",
+        "correspondence": {
+          "conclusion": "For every n, the source series has the displayed explicit finite sum as its real limit.",
+          "correspondence": "Both language versions, the frozen Git manuscript and the canonical Target.lean use the same bounds, weights, binomial arguments and zero boundary. The explicit identity provides a constructive affirmative answer to the quoted question.",
+          "definitions": "The real coefficient series uses the square-binomial values and weights 2^k / 3^(k+1). The integer finite formula sums the explicit jth differences at zero with weight 2^j.",
+          "hypotheses": "Every coefficient index is a natural number, the series starts at k = 0, and the ordinary natural binomial coefficient convention applies.",
+          "reviewer": "site-review-rQYFS1vqpNPXlhD9_QugYjhtMczVX4wgNcfsoV_WnW4",
+          "scope": "The review covers A301310 COMMENTS line 1. The positive-index divisibility question in line 2 and the rising-square-binomial questions in A301311 have their own targets.",
+          "source_statement": "Paul D. Hanna, OEIS A301310 revision 22, COMMENTS line 1, FORMULA line 3, and OFFSET 0,2. The question and the defining series were added in revision 2."
+        },
+        "dependencies": "The frozen target and complete proof compile under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and matching manifest revisions.",
+        "domains": "Natural coefficient and summation indices, finite sum in the integers, and convergence and equality in the reals.",
+        "evidence": {
+          "audit_sha256": "45cc313ef7b85c25e77953720740715cc9f259fbbea53e53b2d7a66375eb9d0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1ad44719db9554ee559a5993f806eca69981d1a92b8458d8f9391c32dcc04ee"
+        },
+        "nonvacuity": "There are no side conditions on n, and the finite sum gives 1 at n = 0 and 10 at n = 1.",
+        "preparer": "site-publication-de62032f595a874c8837776101014a89c77004eb",
+        "reviewer": "site-review-rQYFS1vqpNPXlhD9_QugYjhtMczVX4wgNcfsoV_WnW4",
+        "source_sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38",
+        "target_digest": "38adfae8c686155d1f3393ab6368ae1d3e4164b91e7fcce59298a385f8b5bc8c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "de62032f595a874c8837776101014a89c77004eb",
         "sha256": "9587ba3d7a36200c1269a2a6bb8bfa9f7b0355e1e391db86094a91601f217f38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38adfae8c686155d1f3393ab6368ae1d3e4164b91e7fcce59298a385f8b5bc8c"
     }
   }
